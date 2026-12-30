@@ -1,0 +1,87 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Animal {
+  id: Int!
+  name: String!
+}
+
+input CreateAnimalInput {
+  name: String!
+}
+
+input CreateUserInput {
+  email: Email!
+  name: String!
+}
+
+"""Email custom scalar type"""
+scalar Email
+
+type Mutation {
+  createAnimal(input: CreateAnimalInput!): Animal!
+  createUser(input: CreateUserInput!): User!
+  deleteAnimal(id: Int!): Boolean!
+  update(input: UpdateAnimalInput!): String!
+}
+
+input OrderDto {
+  direction: SortDirection!
+  field: String!
+}
+
+input PaginationDto {
+  skip: Float!
+  take: Float!
+}
+
+type Post {
+  id: Int!
+  title: String!
+  userId: Int!
+}
+
+type Query {
+  animal(id: Int!): Animal!
+  animals: [Animal!]!
+  filteredUsers(filter: UserQueryDto, order: OrderDto, pagination: PaginationDto): [User!]!
+  getAnimal: Animal!
+  getSavedUser: String!
+  getUsers: [User!]!
+  hello: String!
+}
+
+enum SortDirection {
+  ASC
+  DESC
+}
+
+type Subscription {
+  animalAdded: Animal!
+}
+
+input UpdateAnimalInput {
+  id: Int!
+  name: String
+}
+
+type User {
+  detail: UserDetail!
+  email: Email
+  id: Int!
+  name: String!
+  oldField: String! @deprecated(reason: "This field is deprecated, use newField instead")
+  posts: [Post!]!
+  sortDirection: SortDirection
+  userDetail: UserDetail
+}
+
+type UserDetail {
+  desc: String!
+  id: Int!
+}
+
+input UserQueryDto {
+  name: String
+}
